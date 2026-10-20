@@ -57,7 +57,7 @@ No ads, no analytics, no third-party scripts: every site ships
 | Repo | What it is |
 | --- | --- |
 | [`app`](https://github.com/PaceStreak/app) | The product at `app.pacestreak.com`. React PWA, offline-first, Cloudflare Pages. |
-| [`api`](https://github.com/PaceStreak/api) | The backend at `api.pacestreak.com`. FastAPI, Postgres, Redis and a worker. |
+| [`api`](https://github.com/PaceStreak/api) | The backend at `api.pacestreak.com`. TypeScript, Hono and D1 on Cloudflare Workers. |
 | [`web`](https://github.com/PaceStreak/web) | The public site at `www.pacestreak.com`. Astro, static, no login by design. |
 | [`blog`](https://github.com/PaceStreak/blog) | How each part was built, mistakes included, at `blog.pacestreak.com`. |
 | [`status`](https://github.com/PaceStreak/status) | Uptime monitoring and the public status page, powered by Upptime. |
@@ -70,12 +70,13 @@ No ads, no analytics, no third-party scripts: every site ships
 www.pacestreak.com    web     static marketing site    Cloudflare Pages
 blog.pacestreak.com   blog    static blog              Cloudflare Pages
 app.pacestreak.com    app     the product (PWA)        Cloudflare Pages
-api.pacestreak.com    api     FastAPI + worker         FastAPI Cloud
+api.pacestreak.com    api     Hono API + cron/queues   Cloudflare Workers + D1
 status.pacestreak.com status  uptime history           GitHub Pages
 ```
 
-A push to `main` deploys every site. The API deploys itself: CI publishes an
-image, and the server rolls it out with no inbound access for a deploy at all.
+A push to `main` deploys every site. The API runs on Cloudflare Workers with a
+D1 database, scheduled jobs and queues on the same platform, and a nightly
+off-host copy of the database in Postgres.
 
 `web` never touches the API, so a product outage can't take down the page
 explaining the product. The [blog](https://blog.pacestreak.com) covers each
