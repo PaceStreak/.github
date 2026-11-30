@@ -22,7 +22,7 @@ taking too long, say so — an agreed date is better than a surprise.
 | --- | --- |
 | `pacestreak.com` and `www.pacestreak.com` | Third-party services (GitHub, Cloudflare, Zoho) — report to them |
 | `app.pacestreak.com` and `api.pacestreak.com` | Findings from automated scanners with no demonstrated impact |
-| `status.pacestreak.com` and `blog.pacestreak.com` | Missing headers with no exploitable consequence |
+| `status.pacestreak.com`, `blog.pacestreak.com` and `docs.pacestreak.com` | Missing headers with no exploitable consequence |
 | Code in any repository in this organization | Social engineering, physical attacks, denial of service |
 | | Third-party providers named on the [privacy page](https://www.pacestreak.com/privacy) — report to them |
 
@@ -37,8 +37,8 @@ These are deliberate, not findings:
 - **`status.pacestreak.com` is served from GitHub Pages** and is intentionally
   public, including full uptime history.
 - **The sites load no third-party scripts.** Every CSP is `default-src 'self'`.
-  The one exception is Cloudflare Turnstile on the app's sign-up, sign-in and
-  password-reset forms. Anything else loading from elsewhere *is* worth
+  The one exception is Cloudflare Turnstile on the app's sign-up, sign-in,
+  password-reset, resend-verification and account-recovery forms. Anything else loading from elsewhere *is* worth
   reporting.
 - **Inline stylesheets are allowed by hash.** `www` inlines its stylesheet and
   lists its SHA-256 in `style-src`; there is no `'unsafe-inline'` for scripts

@@ -61,7 +61,7 @@ No ads, no analytics, no third-party scripts: every site ships
 | [`web`](https://github.com/PaceStreak/web) | The public site at `www.pacestreak.com`. Astro, static, no login by design. |
 | [`blog`](https://github.com/PaceStreak/blog) | How each part was built, mistakes included, at `blog.pacestreak.com`. |
 | [`status`](https://github.com/PaceStreak/status) | Uptime monitoring and the public status page, powered by Upptime. |
-| [`infra`](https://github.com/PaceStreak/infra) | Topology, decisions and the runbook. Documentation, not automation. |
+| [`infra`](https://github.com/PaceStreak/infra) | Topology, decisions and the runbook, published at `docs.pacestreak.com`. Documentation, not automation. |
 | [`.github`](https://github.com/PaceStreak/.github) | This profile and the organisation's community health files. |
 
 ## How it fits together
@@ -72,6 +72,7 @@ blog.pacestreak.com   blog    static blog              Cloudflare Pages
 app.pacestreak.com    app     the product (PWA)        Cloudflare Pages
 api.pacestreak.com    api     Hono API + cron/queues   Cloudflare Workers + D1
 status.pacestreak.com status  uptime history           GitHub Pages
+docs.pacestreak.com   infra   docs, built from infra   Cloudflare Pages
 ```
 
 A push to `main` deploys every site. The API runs on Cloudflare Workers with a
